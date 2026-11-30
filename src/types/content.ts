@@ -99,9 +99,24 @@ export interface ProposalContent {
   image: ImageContent;
 }
 
+export interface Artwork {
+  id: string;
+  title: string;
+  artist: string;
+  year?: string;
+  technique: string;
+  dimensions: string;
+  price: string;
+  image: string;
+  description: string;
+}
+
 export interface GalleryContent {
   srTitle: string;
-  image: ImageContent;
+  title: string;
+  kicker: string;
+  intro: string;
+  artworks: readonly Artwork[];
 }
 
 export interface FooterContent {
