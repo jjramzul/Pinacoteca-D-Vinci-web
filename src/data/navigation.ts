@@ -16,8 +16,8 @@ export const footerNav: readonly LinkItem[] = [
 
 /**
  * Enlaces para páginas distintas de la home: las anclas apuntan a la home
- * (`#nosotros` → `/#nosotros`). `#contacto` se queda igual porque el footer
- * (id="contacto") está en todas las páginas.
+ * (`#nosotros` → `/#nosotros`). `#contacto` se queda igual porque la sección
+ * de contacto está incluida junto al footer en todas las páginas.
  */
 export function linksFromInnerPage(links: readonly LinkItem[]): LinkItem[] {
   return links.map((link) => {

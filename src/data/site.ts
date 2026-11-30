@@ -48,9 +48,12 @@ export const site: SiteInfo = {
     'Proyectos sociales y de inclusión a través del arte',
   ],
   address: {
+    streetAddress: 'Calle 34C #80A - 10',
     locality: 'Medellín',
     region: 'Antioquia',
     country: 'CO',
   },
+  telephone: '+57 301 2020052',
+  email: 'admin@pinacotecadvinci.com',
   sameAs: [],
 };
