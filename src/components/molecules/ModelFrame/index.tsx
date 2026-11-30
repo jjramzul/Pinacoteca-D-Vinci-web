@@ -72,19 +72,29 @@ export function ModelFrame({ model, frameImage, poster }: ModelFrameProps) {
                   </span>
                 </button>
               ) : (
-                <iframe
-                  ref={iframeRef}
-                  title={model.title}
-                  allow="autoplay; fullscreen; xr-spatial-tracking"
-                  allowFullScreen
-                  className={cn(
-                    'absolute -left-16 -top-12 block h-[calc(100%+104px)] w-[calc(100%+128px)] border-0 bg-transparent opacity-0 transition-opacity duration-900',
-                    // Móvil: el modelo es el fondo de todo el hero y no capta el scroll táctil.
-                    // Se conserva el sobredimensionado del iframe: recorta la interfaz de Sketchfab.
-                    'max-md:pointer-events-none',
-                    status === 'ready' && 'opacity-100',
-                  )}
-                />
+                <>
+                  <iframe
+                    ref={iframeRef}
+                    title={model.title}
+                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                    allowFullScreen
+                    className={cn(
+                      'absolute -left-16 -top-12 block h-[calc(100%+104px)] w-[calc(100%+128px)] border-0 bg-transparent opacity-0 transition-opacity duration-900',
+                      // Táctil (celular, tablet) o pantalla angosta: el modelo solo gira solo,
+                      // no se puede mover y no capta el scroll. Se conserva el sobredimensionado
+                      // del iframe: recorta la interfaz de Sketchfab.
+                      'max-md:pointer-events-none [@media(hover:none)]:pointer-events-none',
+                      status === 'ready' && 'opacity-100',
+                    )}
+                  />
+                  {/* Escudo táctil: los gestos sobre el modelo llegan a la página (scroll)
+                      y nunca al visor, incluso en navegadores que ignoran pointer-events
+                      en iframes. */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 hidden max-md:block [@media(hover:none)]:block"
+                  />
+                </>
               )}
             </div>
             <div
