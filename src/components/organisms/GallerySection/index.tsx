@@ -1,13 +1,12 @@
 import { Reveal } from '@/components/atoms/Reveal';
 import { Section } from '@/components/atoms/Section';
 import { SectionTitle } from '@/components/atoms/SectionTitle';
+import { site } from '@/data/site';
 import type { GalleryContent } from '@/types/content';
 
 interface GallerySectionProps {
   content: GalleryContent;
 }
-
-const CONTACT_EMAIL = 'admin@pinacotecadvinci.com';
 
 export function GallerySection({ content }: GallerySectionProps) {
   return (
@@ -72,7 +71,7 @@ export function GallerySection({ content }: GallerySectionProps) {
                       {artwork.price}
                     </p>
                     <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`}
+                      href={`mailto:${site.email}?subject=${subject}&body=${body}`}
                       className="inline-flex items-center gap-2 border-b border-accent pb-1 text-cta text-ink transition-colors hover:text-accent"
                       aria-label={`Consultar por correo sobre ${artwork.title}, obra de ${artwork.artist}`}
                     >
