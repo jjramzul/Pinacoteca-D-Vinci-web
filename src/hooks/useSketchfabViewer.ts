@@ -5,6 +5,8 @@ const API_VERSION = '1.12.1';
 const API_URL = `https://static.sketchfab.com/api/sketchfab-viewer-${API_VERSION}.js`;
 /** Tiempo máximo de espera de 'viewerready' antes de mostrar el visor igualmente. */
 const READY_TIMEOUT_MS = 8000;
+/** Tope de espera a que el navegador esté ocioso antes de arrancar el visor. */
+const IDLE_TIMEOUT_MS = 3000;
 /** Color #E9DFC6 (warm) en RGB normalizado: el visor se funde con el lienzo del marco. */
 const CANVAS_RGB: [number, number, number] = [0.914, 0.874, 0.776];
 
@@ -38,20 +40,63 @@ const VIEWER_OPTIONS = {
   ),
 };
 
-export type ViewerStatus = 'loading' | 'ready' | 'error';
+/**
+ * waiting: esperando a que la página termine de cargar · idle: conexión lenta o
+ * ahorro de datos, el visor solo arranca si la persona lo pide · loading: cargando
+ * · ready: visible · error: falló la carga.
+ */
+export type ViewerStatus = 'waiting' | 'idle' | 'loading' | 'ready' | 'error';
 
 interface SketchfabViewerOptions {
   modelId: string;
   autospin: number;
 }
 
+interface ConnectionInfo {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+/** El modelo pesa varios MB: con ahorro de datos o 2G no se descarga sin permiso. */
+function isConstrainedConnection(): boolean {
+  const connection = (navigator as Navigator & { connection?: ConnectionInfo }).connection;
+  return Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? '');
+}
+
 /**
- * Carga el visor de Sketchfab (WebGL, ~67k caras) automáticamente al montar.
- * `start` permite reintentar si la carga falla.
+ * Carga el visor de Sketchfab (WebGL, ~67k caras). Espera a que la página termine
+ * de cargar y el navegador esté ocioso, para que el modelo no compita con el HTML,
+ * las fuentes y las fotos del primer pantallazo. `start` lo arranca a mano
+ * (reintento tras un error o conexión limitada).
  */
 export function useSketchfabViewer({ modelId, autospin }: SketchfabViewerOptions) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [status, setStatus] = useState<ViewerStatus>('loading');
+  const [status, setStatus] = useState<ViewerStatus>('waiting');
+
+  // Decide cuándo arrancar: tras `load` + inactividad, salvo conexión limitada.
+  useEffect(() => {
+    if (status !== 'waiting') return;
+
+    let idleHandle: number | undefined;
+    let timerHandle: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => setStatus(isConstrainedConnection() ? 'idle' : 'loading');
+    const schedule = () => {
+      if ('requestIdleCallback' in window) {
+        idleHandle = window.requestIdleCallback(begin, { timeout: IDLE_TIMEOUT_MS });
+      } else {
+        timerHandle = setTimeout(begin, 200);
+      }
+    };
+
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+
+    return () => {
+      window.removeEventListener('load', schedule);
+      if (idleHandle !== undefined) window.cancelIdleCallback(idleHandle);
+      clearTimeout(timerHandle);
+    };
+  }, [status]);
 
   useEffect(() => {
     const iframe = iframeRef.current;

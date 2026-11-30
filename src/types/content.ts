@@ -111,17 +111,61 @@ export interface Artwork {
   description: string;
 }
 
+/** Sección de la home: el collage de talleres y obras. */
 export interface GalleryContent {
   srTitle: string;
-  title: string;
+  image: ImageContent;
+}
+
+/** Página /galeria/: obras disponibles con ficha y consulta por correo. */
+export interface GalleryPageContent {
+  path: `/${string}/`;
   kicker: string;
+  title: string;
   intro: string;
+  /** Correo al que llegan las consultas por cada obra. */
+  contactEmail: string;
   artworks: readonly Artwork[];
+  seo: { title: string; description: string };
 }
 
 export interface FooterContent {
   links: readonly LinkItem[];
   legalName: string;
+}
+
+/** Colecta "Una casa para D’Vinci": banner superior + página /apoyar/. */
+export interface CampaignContent {
+  path: `/${string}/`;
+  banner: {
+    /** Texto completo (escritorio). */
+    message: RichText;
+    /** Versión corta para pantallas estrechas. */
+    shortMessage: RichText;
+    ctaLabel: string;
+    shortCtaLabel: string;
+  };
+  eyebrow: string;
+  title: RichText;
+  lead: string;
+  story: readonly string[];
+  usesTitle: string;
+  uses: readonly { number: string; title: string; description: string }[];
+  closing: string;
+  signature: string;
+  donate: {
+    title: string;
+    instructions: string;
+    holderLabel: string;
+    holder: string;
+    note: string;
+    downloadLabel: string;
+    pendingTitle: string;
+    pendingText: string;
+  };
+  statement: RichText;
+  share: { label: string; message: string };
+  seo: { title: string; description: string };
 }
 
 export interface HomeContent {

@@ -15,7 +15,7 @@ const STAGGER: readonly RevealDelay[] = [0, 100, 200, 300];
 export function ProposalSection({ content }: ProposalSectionProps) {
   return (
     <Section
-      navTheme="black"
+      navTheme="light"
       aria-labelledby="proposal-title"
       className="bg-night px-gutter py-section-md text-paper [--focus-ring:theme(colors.paper.DEFAULT)]"
     >

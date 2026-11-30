@@ -1,3 +1,5 @@
+import { campaign } from '@/data/campaign';
+import { galleryPage } from '@/data/gallery';
 import { homeContent } from '@/data/home';
 import { servicePath, services } from '@/data/services';
 import { absoluteUrl } from './absoluteUrl';
@@ -16,7 +18,7 @@ export function buildSitemapXml(lastModified: string): string {
       )
       .join('\n');
   const images = imageTags([
-    ...gallery.artworks.map((artwork) => artwork.image),
+    gallery.image.picture.img.src,
     about.image.picture.img.src,
     proposal.image.picture.img.src,
   ]);
@@ -42,6 +44,19 @@ ${imageTags(service.images.map((image) => image.picture.img.src))}
 ${images}
   </url>
 ${servicePages}
+  <url>
+    <loc>${escapeXml(absoluteUrl(galleryPage.path))}</loc>
+    <lastmod>${lastModified}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+${imageTags(galleryPage.artworks.map((artwork) => artwork.image))}
+  </url>
+  <url>
+    <loc>${escapeXml(absoluteUrl(campaign.path))}</loc>
+    <lastmod>${lastModified}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
 `;
 }

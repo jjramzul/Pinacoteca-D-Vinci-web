@@ -5,8 +5,11 @@ import { Picture } from '@/components/atoms/Picture';
 import { Reveal } from '@/components/atoms/Reveal';
 import { Section } from '@/components/atoms/Section';
 import { SkipLink } from '@/components/atoms/SkipLink';
+import { CampaignBanner } from '@/components/organisms/CampaignBanner';
+import { withBannerOffset } from '@/components/organisms/CampaignBanner/offset';
 import { Footer } from '@/components/organisms/Footer';
 import { Navbar } from '@/components/organisms/Navbar';
+import { campaign } from '@/data/campaign';
 import { servicePath } from '@/data/services';
 import { cn } from '@/lib/cn';
 import type { FooterContent, NavContent, ServiceDetail } from '@/types/content';
@@ -32,8 +35,9 @@ export function ServiceTemplate({ service, services, nav, footer, brand }: Servi
   const nextService = services[(position + 1) % services.length];
 
   return (
-    <div className="relative overflow-x-clip">
+    <div className="relative overflow-x-clip pt-[var(--banner-h)]" style={withBannerOffset}>
       <SkipLink targetId={MAIN_ID} />
+      <CampaignBanner content={campaign} />
       <Navbar nav={nav} logo={brand.logo} brandName={brand.name} />
       <main id={MAIN_ID}>
         <Section

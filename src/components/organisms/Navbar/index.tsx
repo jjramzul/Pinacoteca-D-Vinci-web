@@ -60,7 +60,7 @@ export function Navbar({ nav, logo, brandName }: NavbarProps) {
       id={NAV_ID}
       aria-label="Principal"
       className={cn(
-        'fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 px-gutter py-4 transition-[color,box-shadow] duration-420',
+        'fixed inset-x-0 top-[var(--banner-h,0px)] z-50 flex items-center justify-between gap-6 px-gutter py-4 transition-[color,box-shadow] duration-420',
         theme.root,
       )}
     >

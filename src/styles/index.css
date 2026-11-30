@@ -175,4 +175,9 @@
       transition-delay: 0s;
     }
   }
+
+  /* Visor de obras (ArtworkLightbox): sin scroll de fondo mientras está abierto. */
+  html:has(.artwork-lightbox[open]) {
+    overflow: hidden;
+  }
 }

@@ -20,7 +20,8 @@ function readNavTheme(): NavTheme {
   );
   if (!nav || sections.length === 0) return 'hero';
 
-  const probe = nav.getBoundingClientRect().height + PROBE_OFFSET;
+  // bottom (no height): la navbar puede ir desplazada por el banner de la colecta.
+  const probe = nav.getBoundingClientRect().bottom + PROBE_OFFSET;
   let index = sections.findIndex((el) => {
     const rect = el.getBoundingClientRect();
     return rect.top <= probe && rect.bottom > probe;

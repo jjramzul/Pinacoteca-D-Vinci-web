@@ -151,8 +151,7 @@ export const services: readonly ServiceDetail[] = [
     title: 'Otros servicios',
     category: 'Más actividades',
     // PENDIENTE: texto y fotos definitivos del servicio.
-    summary:
-      'Otras actividades y servicios de la Pinacoteca. Muy pronto compartiremos todos los detalles.',
+    summary: 'Venta de arte, eventos de comunidad y mucho más.',
     body: [
       'Estamos preparando la información de estas actividades. Mientras tanto, escríbenos y te contamos todo lo que ofrecemos.',
     ],

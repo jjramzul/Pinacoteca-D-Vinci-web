@@ -6,7 +6,7 @@ export const primaryNav: readonly LinkItem[] = [
   { label: 'Contacto', href: '#contacto' },
 ];
 
-export const navCta: LinkItem = { label: 'Galería', href: '#galeria' };
+export const navCta: LinkItem = { label: 'Galería', href: '/galeria/' };
 
 export const footerNav: readonly LinkItem[] = [
   { label: 'Inicio', href: '#top' },

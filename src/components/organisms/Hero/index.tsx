@@ -13,6 +13,8 @@ interface HeroProps {
   content: HeroContent;
   background: PictureAsset;
   frameImage: string;
+  /** Imagen del modelo que se muestra mientras carga el visor 3D. */
+  poster: PictureAsset;
 }
 
 /*
@@ -22,20 +24,20 @@ interface HeroProps {
  */
 const SINGLE_COLUMN_ROWS = 'max-[854px]:grid-rows-[auto_minmax(0,1fr)]';
 
-export function Hero({ content, background, frameImage }: HeroProps) {
+export function Hero({ content, background, frameImage, poster }: HeroProps) {
   return (
     <Section
       id="top"
       navTheme="hero"
       aria-labelledby="hero-title"
-      className={`relative isolate grid h-screen min-h-[min(600px,100vh)] grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-[clamp(20px,3vw,48px)] overflow-hidden px-gutter pb-[clamp(18px,3.5vh,40px)] pt-[clamp(72px,10vh,112px)] ${SINGLE_COLUMN_ROWS}`}
+      className={`relative isolate grid h-[calc(100vh-var(--banner-h,0px))] min-h-[min(600px,100vh)] grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-[clamp(20px,3vw,48px)] overflow-hidden px-gutter pb-[clamp(18px,3.5vh,40px)] pt-[clamp(72px,10vh,112px)] ${SINGLE_COLUMN_ROWS}`}
     >
       <Picture
         picture={background}
         alt=""
         sizes="100vw"
         loading="eager"
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
+        className="absolute inset-0 -z-10 h-full w-full object-cover max-md:hidden"
       />
 
       <div className="flex min-w-0 flex-col justify-center">
@@ -65,7 +67,7 @@ export function Hero({ content, background, frameImage }: HeroProps) {
         </Reveal>
       </div>
 
-      <ModelFrame model={content.model} frameImage={frameImage} />
+      <ModelFrame model={content.model} frameImage={frameImage} poster={poster} />
     </Section>
   );
 }

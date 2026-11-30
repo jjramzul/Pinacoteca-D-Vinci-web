@@ -8,7 +8,11 @@ export function HomePage() {
     <LandingTemplate
       content={homeContent}
       brand={{ name: site.shortName, logo: media.logo }}
-      heroMedia={{ background: media.parchment, frameImage: media.frameImage }}
+      heroMedia={{
+        background: media.parchment,
+        frameImage: media.frameImage,
+        modelPoster: media.modelPoster,
+      }}
     />
   );
 }

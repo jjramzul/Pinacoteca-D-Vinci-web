@@ -1,5 +1,4 @@
 import type { HomeContent } from '@/types/content';
-import { artworks } from './artworks';
 import { media } from './media';
 import { footerNav, navCta, primaryNav } from './navigation';
 import { services } from './services';
@@ -11,7 +10,7 @@ export const homeContent: HomeContent = {
   hero: {
     eyebrow: '45 años',
     titleLines: [['Descubre el arte'], ['que ', { em: 'transforma' }], ['vidas']],
-    primaryCta: { label: 'Explora la colección', href: '#servicios' },
+    primaryCta: { label: 'Nuestros servicios', href: '#servicios' },
     secondaryCta: { label: 'Nuestra historia', href: '#nosotros' },
     model: {
       sketchfabId: '922621b4e0dd499d817cd3a039664289',
@@ -99,11 +98,11 @@ export const homeContent: HomeContent = {
   },
 
   gallery: {
-    srTitle: 'Galería de obras disponibles',
-    title: 'Obras disponibles',
-    kicker: 'Colección Pinacoteca D’Vinci',
-    intro: 'Conoce las obras disponibles y consulta los detalles de cada pieza con nuestro equipo.',
-    artworks,
+    srTitle: 'Galería: talleres y obras',
+    image: {
+      picture: media.collage,
+      alt: 'Collage de talleres y obras de la Pinacoteca D’Vinci: pinturas en sala, adultos mayores dibujando y niños pintando en caballetes',
+    },
   },
 
   footer: {

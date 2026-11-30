@@ -10,7 +10,7 @@ interface LogoProps {
 }
 
 /** Logotipo enlazado al inicio. El recorte (object-cover) replica el del diseño. */
-export function Logo({ picture, label, href = '#top', className }: LogoProps) {
+export function Logo({ picture, label, href = '/#top', className }: LogoProps) {
   return (
     <a href={href} aria-label={`${label} — inicio`} className="relative block min-w-0 shrink">
       <Picture
