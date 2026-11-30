@@ -1,4 +1,5 @@
 import { homeContent } from '@/data/home';
+import { servicePath } from '@/data/services';
 import { site } from '@/data/site';
 import type { RichText } from '@/types/content';
 import { absoluteUrl } from './absoluteUrl';
@@ -40,7 +41,10 @@ export function buildLlmsTxt(): string {
     '',
     `## ${services.title}`,
     '',
-    ...services.items.map((service) => `- **${service.title}**: ${service.description}`),
+    ...services.items.map(
+      (service) =>
+        `- [${service.title}](${absoluteUrl(servicePath(service))}): ${service.body.join(' ')}`,
+    ),
     '',
     `## ${proposal.title}`,
     '',
@@ -55,7 +59,7 @@ export function buildLlmsTxt(): string {
     '',
     `- [Inicio](${absoluteUrl('/')}): presentación de la Pinacoteca D’Vinci`,
     `- [Quiénes somos](${absoluteUrl('/#nosotros')}): historia y misión`,
-    `- [Servicios](${absoluteUrl('/#servicios')}): exposiciones, talleres, venta y enmarcación`,
+    `- [Servicios](${absoluteUrl('/#servicios')}): ${services.items.map((service) => service.title.toLowerCase()).join(', ')}`,
     `- [Galería](${absoluteUrl('/#galeria')}): talleres y obras`,
     '',
   ].join('\n');

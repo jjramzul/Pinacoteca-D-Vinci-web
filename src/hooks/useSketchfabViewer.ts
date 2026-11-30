@@ -3,6 +3,8 @@ import { loadScript } from '@/lib/loadScript';
 
 const API_VERSION = '1.12.1';
 const API_URL = `https://static.sketchfab.com/api/sketchfab-viewer-${API_VERSION}.js`;
+/** Tiempo máximo de espera de 'viewerready' antes de mostrar el visor igualmente. */
+const READY_TIMEOUT_MS = 8000;
 /** Color #E9DFC6 (warm) en RGB normalizado: el visor se funde con el lienzo del marco. */
 const CANVAS_RGB: [number, number, number] = [0.914, 0.874, 0.776];
 
@@ -36,7 +38,7 @@ const VIEWER_OPTIONS = {
   ),
 };
 
-export type ViewerStatus = 'idle' | 'loading' | 'ready';
+export type ViewerStatus = 'loading' | 'ready' | 'error';
 
 interface SketchfabViewerOptions {
   modelId: string;
@@ -44,17 +46,23 @@ interface SketchfabViewerOptions {
 }
 
 /**
- * Carga bajo demanda el visor de Sketchfab (WebGL + ~484k triángulos):
- * ni el script ni el iframe existen hasta que el usuario llama a `start`.
+ * Carga el visor de Sketchfab (WebGL, ~67k caras) automáticamente al montar.
+ * `start` permite reintentar si la carga falla.
  */
 export function useSketchfabViewer({ modelId, autospin }: SketchfabViewerOptions) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [status, setStatus] = useState<ViewerStatus>('idle');
+  const [status, setStatus] = useState<ViewerStatus>('loading');
 
   useEffect(() => {
     const iframe = iframeRef.current;
     if (status !== 'loading' || !iframe || iframe.dataset.initialized) return;
     iframe.dataset.initialized = 'true';
+
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    const fail = () => {
+      window.clearTimeout(fallback);
+      setStatus('error');
+    };
 
     loadScript(API_URL)
       .then(() => {
@@ -63,16 +71,22 @@ export function useSketchfabViewer({ modelId, autospin }: SketchfabViewerOptions
           ...VIEWER_OPTIONS,
           autospin,
           success: (api) => {
-            api.start();
+            // Listener antes de start(): evita perder 'viewerready' si se emite de inmediato.
             api.addEventListener('viewerready', () => {
+              window.clearTimeout(fallback);
               api.setBackground({ color: CANVAS_RGB }, () => undefined);
               setStatus('ready');
             });
+            api.start();
+            // Respaldo: si el evento nunca llega, mostrar el iframe igualmente.
+            fallback = setTimeout(() => setStatus('ready'), READY_TIMEOUT_MS);
           },
-          error: () => setStatus('idle'),
+          // Sketchfab puede avisar de "No Hardware Support" y aun así renderizar el
+          // modelo: no se descarta el visor, se espera a 'viewerready' o al respaldo.
+          error: (reason?: unknown) => console.warn('Sketchfab:', reason),
         });
       })
-      .catch(() => setStatus('idle'));
+      .catch(fail);
   }, [status, modelId, autospin]);
 
   const start = useCallback(() => setStatus('loading'), []);

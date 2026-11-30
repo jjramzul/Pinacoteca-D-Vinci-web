@@ -13,8 +13,8 @@ interface ModelFrameProps {
 }
 
 /**
- * Marco dorado con el Hombre de Vitruvio en 3D. El visor es pesado, así que
- * solo se carga cuando el usuario pulsa "Ver en 3D".
+ * Marco dorado con el Hombre de Vitruvio en 3D. El visor se carga solo al abrir
+ * la página; el botón solo aparece como reintento si la carga falla.
  */
 export function ModelFrame({ model, frameImage }: ModelFrameProps) {
   const { iframeRef, status, start } = useSketchfabViewer({
@@ -32,7 +32,7 @@ export function ModelFrame({ model, frameImage }: ModelFrameProps) {
               className="frame-canvas absolute overflow-hidden bg-warm"
               aria-busy={status === 'loading'}
             >
-              {status === 'idle' ? (
+              {status === 'error' ? (
                 <button
                   type="button"
                   onClick={start}
@@ -49,7 +49,7 @@ export function ModelFrame({ model, frameImage }: ModelFrameProps) {
                     <Play aria-hidden="true" className="size-5 fill-current" strokeWidth={1.5} />
                   </span>
                   <span className="relative text-[11px] uppercase tracking-[0.22em]">
-                    {model.launchLabel}
+                    {status === 'error' ? model.errorLabel : model.launchLabel}
                   </span>
                 </button>
               ) : (

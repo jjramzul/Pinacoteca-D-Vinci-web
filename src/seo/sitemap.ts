@@ -1,4 +1,6 @@
 import { homeContent } from '@/data/home';
+import { servicePath, services } from '@/data/services';
+import type { ImageContent } from '@/types/media';
 import { absoluteUrl } from './absoluteUrl';
 
 const escapeXml = (value: string) =>
@@ -7,10 +9,23 @@ const escapeXml = (value: string) =>
 /** Sitemap con extensión de imágenes para que las fotos también se indexen. */
 export function buildSitemapXml(lastModified: string): string {
   const { about, proposal, gallery } = homeContent;
-  const images = [gallery.image, about.image, proposal.image]
+  const imageTags = (images: readonly ImageContent[]) =>
+    images
+      .map(
+        (image) =>
+          `    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(image.picture.img.src))}</image:loc>\n    </image:image>`,
+      )
+      .join('\n');
+  const images = imageTags([gallery.image, about.image, proposal.image]);
+  const servicePages = services
     .map(
-      (image) =>
-        `    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(image.picture.img.src))}</image:loc>\n    </image:image>`,
+      (service) => `  <url>
+    <loc>${escapeXml(absoluteUrl(servicePath(service)))}</loc>
+    <lastmod>${lastModified}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+${imageTags(service.images)}
+  </url>`,
     )
     .join('\n');
 
@@ -23,6 +38,7 @@ export function buildSitemapXml(lastModified: string): string {
     <priority>1.0</priority>
 ${images}
   </url>
+${servicePages}
 </urlset>
 `;
 }

@@ -7,7 +7,7 @@ interface SketchfabApi {
 
 interface SketchfabInitOptions {
   success: (api: SketchfabApi) => void;
-  error: () => void;
+  error: (reason?: unknown) => void;
   [option: string]: unknown;
 }
 

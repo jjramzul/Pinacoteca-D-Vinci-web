@@ -10,8 +10,6 @@ import aboutAvif from '@/assets/images/foto-nosotros.jpg?w=420;750&format=avif&q
 import aboutBase from '@/assets/images/foto-nosotros.jpg?w=420;750&format=webp;jpg&as=picture';
 import proposalAvif from '@/assets/images/foto-propuesta.jpg?w=420;675&format=avif&quality=45&as=picture';
 import proposalBase from '@/assets/images/foto-propuesta.jpg?w=420;675&format=webp;jpg&as=picture';
-import servicesAvif from '@/assets/images/foto-servicios.jpg?w=340;680&format=avif&quality=45&as=picture';
-import servicesBase from '@/assets/images/foto-servicios.jpg?w=340;680&format=webp;jpg&as=picture';
 import logoAvif from '@/assets/images/logo.png?w=362;700&format=avif&quality=60&as=picture';
 import logoBase from '@/assets/images/logo.png?w=362;700&format=webp;png&as=picture';
 import frameImage from '@/assets/images/marco.png?format=webp';
@@ -27,7 +25,6 @@ function withAvif(avif: PictureAsset, base: PictureAsset): PictureAsset {
 export const media = {
   logo: withAvif(logoAvif, logoBase),
   aboutPhoto: withAvif(aboutAvif, aboutBase),
-  servicesPhoto: withAvif(servicesAvif, servicesBase),
   proposalPhoto: withAvif(proposalAvif, proposalBase),
   collage: withAvif(collageAvif, collageBase),
   /** Fondo de papel del hero. */

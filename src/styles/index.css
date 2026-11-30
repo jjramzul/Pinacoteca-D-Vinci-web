@@ -104,4 +104,75 @@
       clamp(32px, 8.6vw, 100px);
     border-image: var(--frame-image) 77 97 72 98 stretch;
   }
+
+  /*
+   * Carrusel de servicios (ServicesSection). Las diapositivas se apilan en la
+   * misma celda y se funden; la activa tiene [data-active]. La foto hace un
+   * zoom-out muy lento mientras está visible y la tarjeta entra con un leve
+   * desplazamiento, como en el referente.
+   */
+  .service-slide {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 1200ms theme('transitionTimingFunction.snap'),
+      visibility 0s linear 1200ms;
+  }
+
+  .service-slide[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 1200ms theme('transitionTimingFunction.snap'),
+      visibility 0s;
+  }
+
+  .service-slide .slide-photo img {
+    transform: scale(1.06);
+    transition: transform 1200ms theme('transitionTimingFunction.snap');
+  }
+
+  .service-slide[data-active] .slide-photo img {
+    transform: scale(1);
+    transition: transform 11s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .service-slide .slide-card {
+    transform: translateX(28px);
+    transition: transform 1200ms theme('transitionTimingFunction.snap');
+  }
+
+  .service-slide[data-active] .slide-card {
+    transform: none;
+    transition-delay: 150ms;
+  }
+
+  /* Barra de progreso del servicio activo: su animationend avanza el carrusel. */
+  .slide-progress {
+    animation: slide-progress var(--slide-duration, 10s) linear both;
+  }
+
+  .slide-progress--static {
+    animation: none;
+  }
+
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-slide,
+    .service-slide[data-active],
+    .service-slide .slide-photo img,
+    .service-slide .slide-card {
+      transform: none;
+      transition-duration: 0s;
+      transition-delay: 0s;
+    }
+  }
 }

@@ -1,12 +1,8 @@
 import type { HomeContent } from '@/types/content';
 import { media } from './media';
 import { footerNav, navCta, primaryNav } from './navigation';
+import { services } from './services';
 import { site } from './site';
-
-const servicesImage = {
-  picture: media.servicesPhoto,
-  alt: 'Público asistente a una exposición de pinturas en la sala de la Pinacoteca D’Vinci',
-};
 
 export const homeContent: HomeContent = {
   nav: { links: primaryNav, cta: navCta },
@@ -21,6 +17,7 @@ export const homeContent: HomeContent = {
       title: 'Hombre de Vitruvio en 3D',
       autospin: 0.2,
       launchLabel: 'Ver en 3D',
+      errorLabel: 'No se pudo cargar. Reintentar',
       credit: {
         model: {
           label: 'Vitruvian Man 3D',
@@ -69,35 +66,9 @@ export const homeContent: HomeContent = {
 
   services: {
     title: 'Qué hacemos',
-    kicker: 'Tres formas de entrar',
-    items: [
-      {
-        number: '01',
-        title: 'Exposiciones de arte',
-        description:
-          'Muestras contemporáneas y clásicas que rotan a lo largo del año en los tres pisos.',
-        image: servicesImage,
-        imagePosition: 'right',
-        href: '#contacto',
-      },
-      {
-        number: '02',
-        title: 'Talleres creativos',
-        description: 'Dibujo, pintura y cerámica para todas las edades y niveles.',
-        image: servicesImage,
-        imagePosition: 'left',
-        href: '#contacto',
-      },
-      {
-        number: '03',
-        title: 'Venta y enmarcación',
-        description:
-          'Obra seleccionada de artistas destacados, con restauración y enmarcación propias.',
-        image: servicesImage,
-        imagePosition: 'right',
-        href: '#contacto',
-      },
-    ],
+    kicker: 'Cuatro formas de entrar',
+    ctaLabel: 'Ver servicio',
+    items: services,
   },
 
   proposal: {

@@ -1,5 +1,6 @@
 import { homeContent } from '@/data/home';
 import { media } from '@/data/media';
+import { servicePath } from '@/data/services';
 import { site } from '@/data/site';
 import { absoluteUrl } from './absoluteUrl';
 
@@ -41,7 +42,8 @@ export function buildStructuredData() {
         itemOffered: {
           '@type': 'Service',
           name: service.title,
-          description: service.description,
+          description: service.summary,
+          url: absoluteUrl(servicePath(service)),
         },
       })),
     },

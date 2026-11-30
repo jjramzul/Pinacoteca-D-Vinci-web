@@ -4,9 +4,12 @@ import type { ImageContent, VideoContent } from './media';
 export type RichTextSpan = string | { em: string } | { strong: string };
 export type RichText = readonly RichTextSpan[];
 
+/** Ancla de la página actual (`#nosotros`) o ruta interna (`/servicios/talleres/`). */
+export type InternalHref = `#${string}` | `/${string}`;
+
 export interface LinkItem {
   label: string;
-  href: `#${string}`;
+  href: InternalHref;
 }
 
 export interface ExternalLink {
@@ -27,6 +30,7 @@ export interface HeroContent {
   secondaryCta: LinkItem;
   model: {
     sketchfabId: string;
+    errorLabel: string;
     title: string;
     autospin: number;
     launchLabel: string;
@@ -57,19 +61,30 @@ export interface AboutContent {
   readMore: LinkItem & { ariaLabel: string };
 }
 
-export interface ServiceItem {
+export interface ServiceDetail {
+  /** Segmento de la URL: /servicios/<slug>/ */
+  slug: string;
   number: string;
   title: string;
-  description: string;
-  image: ImageContent;
-  imagePosition: 'left' | 'right';
-  href: `#${string}`;
+  /** Antetítulo corto (p. ej. "Formación"). */
+  category: string;
+  /** Resumen del carrusel de la home. */
+  summary: string;
+  /** Texto completo de la página interna, un elemento por párrafo. */
+  body: readonly string[];
+  /** La primera es la del carrusel y la cabecera de la página interna. */
+  images: readonly ImageContent[];
+  /** Descripción para buscadores (meta description). */
+  seoDescription: string;
+  /** Contenido provisional: textos o fotos aún por confirmar. */
+  pending?: boolean;
 }
 
 export interface ServicesContent {
   title: string;
   kicker: string;
-  items: readonly ServiceItem[];
+  ctaLabel: string;
+  items: readonly ServiceDetail[];
 }
 
 export interface PillarItem {
