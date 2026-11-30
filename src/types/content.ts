@@ -168,6 +168,17 @@ export interface CampaignContent {
   seo: { title: string; description: string };
 }
 
+/** Página /contacto/: datos de contacto (de data/site), WhatsApp y mapa. */
+export interface ContactPageContent {
+  path: `/${string}/`;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  whatsapp: { label: string; message: string };
+  directionsLabel: string;
+  seo: { title: string; description: string };
+}
+
 export interface HomeContent {
   nav: NavContent;
   hero: HeroContent;

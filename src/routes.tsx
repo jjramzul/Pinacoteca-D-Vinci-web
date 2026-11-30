@@ -1,8 +1,10 @@
 import type { ReactElement } from 'react';
 import { DonatePage } from '@/pages/DonatePage';
+import { ContactPage } from '@/pages/ContactPage';
 import { GalleryPage } from '@/pages/GalleryPage';
 import { HomePage } from '@/pages/HomePage';
 import { campaign } from '@/data/campaign';
+import { contactPage } from '@/data/contact';
 import { galleryPage } from '@/data/gallery';
 import { ServicePage } from '@/pages/ServicePage';
 import { servicePath, serviceTitle, services } from '@/data/services';
@@ -44,6 +46,12 @@ export const routes: readonly Route[] = [
     description: galleryPage.seo.description,
     image: galleryPage.artworks[0]?.image,
     render: () => <GalleryPage />,
+  },
+  {
+    path: contactPage.path,
+    title: contactPage.seo.title,
+    description: contactPage.seo.description,
+    render: () => <ContactPage />,
   },
   {
     path: campaign.path,

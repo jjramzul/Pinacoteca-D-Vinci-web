@@ -19,14 +19,30 @@ export interface SiteInfo {
     region: string;
     country: string;
     streetAddress?: string;
+    /** Barrio, se muestra junto a la ciudad. */
+    neighborhood?: string;
     postalCode?: string;
   };
   telephone?: string;
   email?: string;
   openingHours?: readonly string[];
-  /** Perfiles oficiales (Instagram, Facebook, Google Business…). */
+  /** Redes sociales: se muestran en /contacto/ solo si hay alguna. */
+  social: readonly SocialProfile[];
+  /** Perfiles oficiales para JSON-LD (se derivan de `social`). */
   sameAs: readonly string[];
 }
+
+export interface SocialProfile {
+  /** Cada red necesita su logo en components/atoms/SocialIcon. */
+  name: 'Facebook' | 'Instagram' | 'YouTube';
+  url: string;
+}
+
+/** Añade aquí los perfiles reales; aparecen solos en la página de contacto. */
+const social: readonly SocialProfile[] = [
+  { name: 'Instagram', url: 'https://www.instagram.com/pinacoteca_corporacion_dvinci/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/pinacotedvinci' },
+];
 
 export const site: SiteInfo = {
   name: 'Pinacoteca & Corporación D’Vinci',
@@ -48,12 +64,14 @@ export const site: SiteInfo = {
     'Proyectos sociales y de inclusión a través del arte',
   ],
   address: {
-    streetAddress: 'Calle 34C #80A - 10',
+    streetAddress: 'Calle 47 #78A - 39',
+    neighborhood: 'Velódromo',
     locality: 'Medellín',
     region: 'Antioquia',
     country: 'CO',
   },
   telephone: '+57 301 2020052',
   email: 'admin@pinacotecadvinci.com',
-  sameAs: [],
+  social,
+  sameAs: social.map((profile) => profile.url),
 };

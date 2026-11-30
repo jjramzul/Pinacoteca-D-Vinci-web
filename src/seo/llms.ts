@@ -1,4 +1,5 @@
 import { campaign } from '@/data/campaign';
+import { contactPage } from '@/data/contact';
 import { galleryPage } from '@/data/gallery';
 import { homeContent } from '@/data/home';
 import { servicePath } from '@/data/services';
@@ -63,6 +64,7 @@ export function buildLlmsTxt(): string {
     `- [Quiénes somos](${absoluteUrl('/#nosotros')}): historia y misión`,
     `- [Servicios](${absoluteUrl('/#servicios')}): ${services.items.map((service) => service.title.toLowerCase()).join(', ')}`,
     `- [Galería](${absoluteUrl(galleryPage.path)}): ${galleryPage.artworks.length} obras disponibles con ficha técnica y precio`,
+    `- [Contacto](${absoluteUrl(contactPage.path)}): teléfono, WhatsApp, correo y mapa de ubicación`,
     `- [Una casa para D’Vinci](${absoluteUrl(campaign.path)}): ${campaign.seo.description}`,
     '',
   ].join('\n');

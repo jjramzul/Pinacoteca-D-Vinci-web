@@ -1,12 +1,13 @@
 import type { GalleryPageContent } from '@/types/content';
 import { artworks } from './artworks';
+import { site } from './site';
 
 export const galleryPage: GalleryPageContent = {
   path: '/galeria/',
   kicker: 'Colección Pinacoteca D’Vinci',
   title: 'Obras disponibles',
   intro: 'Conoce las obras disponibles y consulta los detalles de cada pieza con nuestro equipo.',
-  contactEmail: 'admin@pinacotecadvinci.com',
+  contactEmail: site.email ?? '',
   artworks,
   seo: {
     title: 'Galería · Obras disponibles · Pinacoteca D’Vinci',

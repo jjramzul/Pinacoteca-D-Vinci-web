@@ -97,7 +97,7 @@ export function ServiceTemplate({ service, services, nav, footer, brand }: Servi
                 ))}
               </Reveal>
               <Reveal delay={300} className="mt-[clamp(30px,5vh,52px)]">
-                <Button href="#contacto">Quiero participar</Button>
+                <Button href="/contacto/">Quiero participar</Button>
               </Reveal>
             </div>
 

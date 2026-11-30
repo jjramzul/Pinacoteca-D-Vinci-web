@@ -59,7 +59,7 @@ export const homeContent: HomeContent = {
     signature: { name: 'Margarita y James', role: 'Fundadores — una historia de amor' },
     readMore: {
       label: 'Leer más',
-      href: '#contacto',
+      href: '/contacto/',
       ariaLabel: 'Leer más sobre la historia de la Pinacoteca D’Vinci',
     },
   },

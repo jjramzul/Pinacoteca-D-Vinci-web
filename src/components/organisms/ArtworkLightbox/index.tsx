@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { artworkInquiryHref, artworkSpecs } from '@/lib/artwork';
+import { ChevronLeft, ChevronRight, MessageCircle, X } from 'lucide-react';
+import { artworkRef, artworkSpecs, artworkWhatsappHref } from '@/lib/artwork';
 import type { Artwork } from '@/types/content';
 
 interface ArtworkLightboxProps {
@@ -99,16 +99,23 @@ export function ArtworkLightbox({
               {artwork.title}
             </h2>
             <p className="mt-4 text-[13px] leading-relaxed text-muted">{artworkSpecs(artwork)}</p>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted-soft">
+              Ref. {artworkRef(artwork)}
+            </p>
             <p className="mt-5 text-[15px] leading-[1.7] text-ink-body">{artwork.description}</p>
 
             <div className="mt-auto pt-8">
               <div className="flex flex-wrap items-end justify-between gap-4 border-t border-ink/12 pt-5">
                 <p className="font-display text-[24px] leading-none">{artwork.price}</p>
                 <a
-                  href={artworkInquiryHref(contactEmail, artwork)}
-                  className="inline-block rounded-full bg-ink px-6 py-3.5 text-button font-medium text-paper transition-colors hover:bg-accent hover:text-paper-light"
+                  href={artworkWhatsappHref(contactEmail, artwork)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-button font-medium text-paper transition-colors hover:bg-accent hover:text-paper-light"
                 >
+                  <MessageCircle aria-hidden="true" className="size-[18px]" strokeWidth={1.6} />
                   Consultar por esta obra
+                  <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
                 </a>
               </div>
               <div className="mt-6 flex justify-end gap-2">

@@ -1,4 +1,5 @@
 import { campaign } from '@/data/campaign';
+import { contactPage } from '@/data/contact';
 import { galleryPage } from '@/data/gallery';
 import { homeContent } from '@/data/home';
 import { servicePath, services } from '@/data/services';
@@ -50,6 +51,12 @@ ${servicePages}
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
 ${imageTags(galleryPage.artworks.map((artwork) => artwork.image))}
+  </url>
+  <url>
+    <loc>${escapeXml(absoluteUrl(contactPage.path))}</loc>
+    <lastmod>${lastModified}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>${escapeXml(absoluteUrl(campaign.path))}</loc>
