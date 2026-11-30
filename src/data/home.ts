@@ -1,4 +1,5 @@
 import type { HomeContent } from '@/types/content';
+import { artworks } from './artworks';
 import { media } from './media';
 import { footerNav, navCta, primaryNav } from './navigation';
 import { services } from './services';
@@ -98,11 +99,11 @@ export const homeContent: HomeContent = {
   },
 
   gallery: {
-    srTitle: 'Galería: talleres y obras',
-    image: {
-      picture: media.collage,
-      alt: 'Collage de talleres y obras de la Pinacoteca D’Vinci: pinturas en sala, adultos mayores dibujando y niños pintando en caballetes',
-    },
+    srTitle: 'Galería de obras disponibles',
+    title: 'Obras disponibles',
+    kicker: 'Colección Pinacoteca D’Vinci',
+    intro: 'Conoce las obras disponibles y consulta los detalles de cada pieza con nuestro equipo.',
+    artworks,
   },
 
   footer: {
